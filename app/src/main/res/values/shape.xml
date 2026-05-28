@@ -30,4 +30,9 @@
     <style name="ShapeAppearance.BooksBooks.Corner.ExtraLarge" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
         <item name="cornerSize">28dp</item>
     </style>
+
+    <!-- Book cover — subtle 4dp rounding for ShapeableImageView -->
+    <style name="ShapeAppearance.BooksBooks.Cover" parent="ShapeAppearance.Material3.Corner.ExtraSmall">
+        <item name="cornerSize">4dp</item>
+    </style>
 </resources>

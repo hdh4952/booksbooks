@@ -17,6 +17,9 @@
     <string name="empty_books">아직 등록된 책이 없습니다.\n+ 버튼을 눌러 추가하세요</string>
     <string name="fab_add_book_desc">책 추가</string>
     <string name="progress_format">진행률 %1$d / %2$dp</string>
+    <string name="pages_compact_format">%1$d / %2$dp</string>
+    <string name="percent_format">%d%%</string>
+    <string name="finished_date_format">완독 · %s</string>
     <string name="total_pages_format">/ %dp</string>
 
     <!-- drawer -->
