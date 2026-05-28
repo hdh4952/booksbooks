@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="120dp"
+    android:viewportWidth="200"
+    android:viewportHeight="140">
+
+    <!-- Left page (paper fill, primary stroke) -->
+    <path
+        android:fillColor="@color/md_surface"
+        android:pathData="M 100,30 Q 60,18 22,30 L 22,114 Q 60,100 100,114 Z"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+
+    <!-- Right page -->
+    <path
+        android:fillColor="@color/md_surface"
+        android:pathData="M 100,30 Q 140,18 178,30 L 178,114 Q 140,100 100,114 Z"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+
+    <!-- Spine center -->
+    <path
+        android:pathData="M 100,30 L 100,114"
+        android:strokeColor="@color/md_primary"
+        android:strokeWidth="1.5" />
+
+    <!-- Ghost text lines, left page -->
+    <path
+        android:pathData="M 36,52 L 86,52"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M 36,64 L 76,64"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M 36,76 L 86,76"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M 36,88 L 68,88"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+
+    <!-- Ghost text lines, right page -->
+    <path
+        android:pathData="M 114,52 L 164,52"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M 114,64 L 154,64"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M 114,76 L 164,76"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M 114,88 L 144,88"
+        android:strokeAlpha="0.4"
+        android:strokeColor="@color/md_primary"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+</vector>

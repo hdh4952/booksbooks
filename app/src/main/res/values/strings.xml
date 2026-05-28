@@ -15,6 +15,8 @@
     <string name="tab_finished">완독</string>
     <string name="tab_wishlist">위시리스트</string>
     <string name="empty_books">아직 등록된 책이 없습니다.\n+ 버튼을 눌러 추가하세요</string>
+    <string name="empty_title">아직 책이 없어요</string>
+    <string name="empty_subtitle">오른쪽 아래 + 버튼을 눌러\n첫 책을 추가해보세요</string>
     <string name="fab_add_book_desc">책 추가</string>
     <string name="progress_format">진행률 %1$d / %2$dp</string>
     <string name="pages_compact_format">%1$d / %2$dp</string>

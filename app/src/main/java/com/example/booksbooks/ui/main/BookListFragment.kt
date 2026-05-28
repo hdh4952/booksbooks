@@ -55,7 +55,7 @@ class BookListFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 flow.collect { books ->
                     adapter.submitList(books)
-                    binding.textEmpty.visibility =
+                    binding.emptyContainer.visibility =
                         if (books.isEmpty()) View.VISIBLE else View.GONE
                 }
             }
