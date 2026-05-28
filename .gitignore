@@ -1,0 +1,68 @@
+# =============================================================
+#  CRITICAL: local.properties contains API keys — NEVER commit
+# =============================================================
+local.properties
+
+# ---------- Gradle / Build ----------
+.gradle/
+build/
+/build
+/captures
+out/
+release/
+
+# ---------- Android build outputs ----------
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+
+# ---------- Native build ----------
+.externalNativeBuild
+.cxx/
+
+# ---------- Signing (NEVER commit keystores) ----------
+*.jks
+*.keystore
+keystore.properties
+
+# ---------- IntelliJ / Android Studio ----------
+*.iml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries/
+.idea/navEditor.xml
+.idea/jarRepositories.xml
+.idea/deploymentTargetDropDown.xml
+.idea/deploymentTargetSelector.xml
+.idea/compiler.xml
+.idea/misc.xml
+.idea/vcs.xml
+.idea/runConfigurations.xml
+.idea/inspectionProfiles/
+.idea/.name
+
+# ---------- Kotlin ----------
+.kotlin/
+
+# ---------- Logs / Profiling ----------
+*.log
+*.hprof
+
+# ---------- OMC / Claude Code tooling state ----------
+.omc/
+.claude/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Firebase / Google Services (just in case) ----------
+google-services.json

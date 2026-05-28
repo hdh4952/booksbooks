@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">BooksBooks</string>
+
+    <!-- common -->
+    <string name="action_add">추가</string>
+    <string name="action_save">저장</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_share">공유</string>
+    <string name="action_close">닫기</string>
+    <string name="action_retry">다시 시도</string>
+
+    <!-- main -->
+    <string name="main_title">내 책장</string>
+    <string name="tab_reading">읽는중</string>
+    <string name="tab_finished">완독</string>
+    <string name="tab_wishlist">위시리스트</string>
+    <string name="empty_books">아직 등록된 책이 없습니다.\n+ 버튼을 눌러 추가하세요</string>
+    <string name="fab_add_book_desc">책 추가</string>
+    <string name="progress_format">진행률 %1$d / %2$dp</string>
+    <string name="total_pages_format">/ %dp</string>
+
+    <!-- drawer -->
+    <string name="drawer_open">메뉴 열기</string>
+    <string name="drawer_close">메뉴 닫기</string>
+    <string name="menu_stats">전체 통계</string>
+    <string name="menu_quote">오늘의 명언</string>
+    <string name="menu_weather">오늘의 독서 추천</string>
+    <string name="stats_format">읽는중 %1$d · 완독 %2$d · 위시 %3$d</string>
+
+    <!-- add book -->
+    <string name="add_title">책 추가</string>
+    <string name="scan_hint">바코드를 비춰주세요 (ISBN)</string>
+    <string name="manual_search">수동으로 제목 검색</string>
+    <string name="manual_search_hint">검색어 (제목, 저자, ISBN)</string>
+    <string name="add_to_shelf">내 책장에 추가</string>
+    <string name="status_reading_label">읽는중</string>
+    <string name="status_finished_label">완독</string>
+    <string name="status_wishlist_label">위시리스트</string>
+    <string name="camera_permission_needed">카메라 권한이 거부되었습니다. 수동 검색을 이용해 주세요</string>
+    <string name="book_not_found">해당 ISBN의 책을 찾을 수 없습니다</string>
+    <string name="searching">검색 중…</string>
+    <string name="added_to_shelf">책장에 추가되었습니다</string>
+    <string name="scan_timeout_hint">인식이 잘 안되네요. 수동 검색을 이용해 보세요</string>
+
+    <!-- detail -->
+    <string name="detail_title">상세</string>
+    <string name="label_rating">별점</string>
+    <string name="label_status">상태</string>
+    <string name="label_progress">진행률</string>
+    <string name="label_memo">메모</string>
+    <string name="share_subject">📚 책 정보 공유</string>
+    <string name="share_chooser">책 정보 공유</string>
+    <string name="saved">저장되었습니다</string>
+    <string name="deleted">삭제되었습니다</string>
+    <string name="confirm_delete_title">삭제 확인</string>
+    <string name="confirm_delete_message">이 책을 책장에서 삭제할까요?</string>
+
+    <!-- weather/quote -->
+    <string name="weather_loading">날씨 정보를 불러오는 중…</string>
+    <string name="quote_loading">오늘의 명언을 불러오는 중…</string>
+    <string name="weather_recommend_rain">비 오는 날엔 미스터리 한 권 어떠세요?</string>
+    <string name="weather_recommend_snow">눈 내리는 날엔 따뜻한 에세이를 추천해요</string>
+    <string name="weather_recommend_clear">맑은 날엔 가벼운 소설을 펼쳐보세요</string>
+    <string name="weather_recommend_clouds">흐린 날엔 깊이 있는 인문학이 어울려요</string>
+    <string name="weather_recommend_default">오늘은 어떤 책을 펼쳐볼까요?</string>
+    <string name="weather_temp_format">%1$s · %2$.1f°C</string>
+</resources>
