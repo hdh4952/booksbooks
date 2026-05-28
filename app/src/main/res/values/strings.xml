@@ -32,6 +32,8 @@
 
     <!-- add book -->
     <string name="add_title">책 추가</string>
+    <string name="add_section_scan">바코드 스캔</string>
+    <string name="add_section_manual">직접 검색</string>
     <string name="scan_hint">바코드를 비춰주세요 (ISBN)</string>
     <string name="manual_search">수동으로 제목 검색</string>
     <string name="manual_search_hint">검색어 (제목, 저자, ISBN)</string>

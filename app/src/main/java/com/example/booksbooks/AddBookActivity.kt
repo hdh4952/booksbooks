@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.activity.result.contract.ActivityResultContracts
@@ -179,6 +180,7 @@ class AddBookActivity : AppCompatActivity() {
     private fun onIsbnDetected(isbn: String) {
         runOnUiThread {
             mainHandler.removeCallbacks(scanTimeoutRunnable)
+            binding.cameraContainer.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             binding.editManualSearch.setText(isbn)
             vm.searchByIsbn(isbn)
         }

@@ -1,62 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/addRoot"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="?android:attr/colorBackground"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="?android:attr/colorBackground"
             app:navigationIcon="@drawable/ic_arrow_back"
-            app:title="@string/add_title" />
+            app:navigationIconTint="?attr/colorOnSurface"
+            app:title="@string/add_title"
+            app:titleTextAppearance="@style/TextAppearance.BooksBooks.TitleMedium"
+            app:titleTextColor="?attr/colorOnSurface" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="24dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="40dp">
 
-            <FrameLayout
+            <!-- ===== Scan section ===== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/add_section_scan"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="?attr/colorOnSurface" />
+
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cameraContainer"
                 android:layout_width="match_parent"
-                android:layout_height="280dp"
-                android:background="@color/black">
+                android:layout_height="320dp"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#1A1A1A"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
                 <androidx.camera.view.PreviewView
                     android:id="@+id/cameraPreview"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+                    android:layout_height="match_parent"
+                    app:implementationMode="compatible" />
 
+                <!-- Scan frame guide (4 corner brackets) -->
+                <ImageView
+                    android:layout_width="240dp"
+                    android:layout_height="160dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/scan_frame_corners" />
+
+                <!-- Bottom hint pill -->
                 <TextView
                     android:id="@+id/textScanHint"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|center_horizontal"
-                    android:layout_marginBottom="12dp"
-                    android:background="@color/scrim_overlay"
-                    android:padding="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_scan_hint"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/scan_hint"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
                     android:textColor="@color/white" />
-            </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== Manual search section ===== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/add_section_manual"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:hint="@string/manual_search_hint">
+                android:layout_marginTop="10dp"
+                android:hint="@string/manual_search_hint"
+                app:boxBackgroundMode="outline"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxStrokeColor="?attr/colorOutlineVariant"
+                app:hintTextColor="?attr/colorOnSurfaceVariant"
+                app:startIconDrawable="@drawable/ic_search"
+                app:startIconTint="?attr/colorOnSurfaceVariant">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editManualSearch"
@@ -69,52 +125,61 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnManualSearch"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/manual_search" />
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/manual_search"
+                app:cornerRadius="16dp" />
 
+            <!-- Loading indicator -->
             <ProgressBar
                 android:id="@+id/progressLoading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:indeterminateTint="?attr/colorPrimary"
                 android:visibility="gone" />
 
+            <!-- ===== Result card ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="24dp"
                 android:visibility="gone"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
+                    <!-- Cover + title block -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <ImageView
+                        <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/imageResultCover"
-                            android:layout_width="80dp"
-                            android:layout_height="120dp"
-                            android:background="@color/placeholder_bg"
+                            android:layout_width="88dp"
+                            android:layout_height="132dp"
+                            android:background="?attr/colorSurfaceVariant"
                             android:contentDescription="@null"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/ic_book_placeholder" />
+                            android:src="@drawable/ic_book_placeholder"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.BooksBooks.Cover" />
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="16dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -122,73 +187,91 @@
                                 android:id="@+id/textResultTitle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:ellipsize="end"
                                 android:maxLines="3"
-                                android:textAppearance="?attr/textAppearanceSubtitle1"
-                                android:textStyle="bold" />
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="?attr/colorOnSurface"
+                                tools:text="기록의 쓸모" />
 
                             <TextView
                                 android:id="@+id/textResultAuthor"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:textAppearance="?attr/textAppearanceBody2"
-                                android:textColor="@color/muted" />
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                tools:text="이승희" />
 
                             <TextView
                                 android:id="@+id/textResultPublisher"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:textAppearance="?attr/textAppearanceCaption"
-                                android:textColor="@color/muted" />
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textAppearance="?attr/textAppearanceLabelMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                tools:text="북스톤" />
                         </LinearLayout>
                     </LinearLayout>
 
+                    <!-- Description -->
                     <TextView
                         android:id="@+id/textResultDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:maxLines="6"
+                        android:layout_marginTop="16dp"
                         android:ellipsize="end"
-                        android:textAppearance="?attr/textAppearanceBody2" />
+                        android:maxLines="5"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="기록은 단순히 메모를 남기는 일이 아니다…" />
 
+                    <!-- Status toggle (full-width segmented) -->
                     <com.google.android.material.button.MaterialButtonToggleGroup
                         android:id="@+id/toggleStatus"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        app:singleSelection="true"
-                        app:selectionRequired="true">
+                        android:layout_marginTop="20dp"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnStatusReading"
                             style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:text="@string/status_reading_label" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnStatusFinished"
                             style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:text="@string/status_finished_label" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnStatusWishlist"
                             style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:text="@string/status_wishlist_label" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
 
+                    <!-- Add to shelf button -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAddToShelf"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="@string/add_to_shelf" />
+                        android:layout_height="56dp"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/add_to_shelf"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        app:cornerRadius="16dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
