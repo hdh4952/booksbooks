@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ====================================================
+         BooksBooks — Shape system (corner radii)
+         Material 3 token sizes, slightly softer than default
+         for the "soft paper" feel.
+         ==================================================== -->
+
+    <!-- 4dp — chips, small buttons -->
+    <style name="ShapeAppearance.BooksBooks.Corner.ExtraSmall" parent="ShapeAppearance.Material3.Corner.ExtraSmall">
+        <item name="cornerSize">4dp</item>
+    </style>
+
+    <!-- 8dp — text fields, dense components -->
+    <style name="ShapeAppearance.BooksBooks.Corner.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <!-- 16dp — cards (book item, result card) -->
+    <style name="ShapeAppearance.BooksBooks.Corner.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- 24dp — bottom sheets, large containers -->
+    <style name="ShapeAppearance.BooksBooks.Corner.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- 28dp — extended FAB, hero containers -->
+    <style name="ShapeAppearance.BooksBooks.Corner.ExtraLarge" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerSize">28dp</item>
+    </style>
+</resources>

@@ -1,14 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ====================================================
+         BooksBooks — Material 3 Tokens (Light)
+         Seed: warm brown / vintage paper
+         ==================================================== -->
+
+    <!-- Primary (rich warm brown) -->
+    <color name="md_primary">#7C4D1E</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#FFDCB9</color>
+    <color name="md_on_primary_container">#2A1700</color>
+
+    <!-- Secondary (warm tan) -->
+    <color name="md_secondary">#735944</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#FFDCB9</color>
+    <color name="md_on_secondary_container">#291807</color>
+
+    <!-- Tertiary (warm olive — natural accent for progress / status) -->
+    <color name="md_tertiary">#586340</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#DCE9B9</color>
+    <color name="md_on_tertiary_container">#161E04</color>
+
+    <!-- Background / Surface (cream paper) -->
+    <color name="md_background">#FFF8F3</color>
+    <color name="md_on_background">#211A14</color>
+    <color name="md_surface">#FFF8F3</color>
+    <color name="md_on_surface">#211A14</color>
+    <color name="md_surface_variant">#F2DFCD</color>
+    <color name="md_on_surface_variant">#514438</color>
+    <color name="md_surface_container">#F8ECDD</color>
+    <color name="md_surface_container_high">#F2E5D6</color>
+
+    <!-- Outline / Error -->
+    <color name="md_outline">#847466</color>
+    <color name="md_outline_variant">#D6C3B3</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+
+    <!-- Inverse / Scrim -->
+    <color name="md_inverse_surface">#372F28</color>
+    <color name="md_inverse_on_surface">#FCEEE2</color>
+    <color name="md_inverse_primary">#FFB778</color>
+    <color name="md_scrim">#000000</color>
+
+    <!-- ===== Legacy aliases (kept so existing layouts auto-pick the new palette) ===== -->
+    <color name="muted">#514438</color>
+    <color name="placeholder_bg">#F2DFCD</color>
+    <color name="scrim_overlay">#80000000</color>
+
+    <!-- Constants (qualifier-agnostic) -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="primary">#FF6750A4</color>
-    <color name="primary_dark">#FF4F378B</color>
-    <color name="accent">#FFD0BCFF</color>
-    <color name="surface">#FFFFFBFE</color>
-    <color name="on_surface">#FF1C1B1F</color>
-    <color name="muted">#FF79747E</color>
-    <color name="placeholder_bg">#FFE7E0EC</color>
-    <color name="scrim_overlay">#80000000</color>
+    <!-- ===== Status chip tints (book list / detail) ===== -->
+    <color name="status_reading_bg">#FFDCB9</color>
+    <color name="status_reading_fg">#2A1700</color>
+    <color name="status_finished_bg">#DCE9B9</color>
+    <color name="status_finished_fg">#161E04</color>
+    <color name="status_wishlist_bg">#F2DFCD</color>
+    <color name="status_wishlist_fg">#514438</color>
 </resources>
