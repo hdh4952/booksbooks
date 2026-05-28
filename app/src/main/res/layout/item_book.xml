@@ -4,27 +4,26 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="6dp"
+    android:layout_marginHorizontal="20dp"
+    android:layout_marginVertical="8dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="?attr/colorSurface"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="1dp"
-    app:strokeColor="?attr/colorOutlineVariant"
-    app:strokeWidth="1dp">
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="14dp">
+        android:padding="18dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imageCover"
-            android:layout_width="72dp"
-            android:layout_height="108dp"
+            android:layout_width="84dp"
+            android:layout_height="124dp"
             android:background="?attr/colorSurfaceVariant"
             android:contentDescription="@null"
             android:scaleType="centerCrop"
@@ -33,45 +32,38 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_height="124dp"
+            android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- Title + Status chip row -->
-            <LinearLayout
+            <!-- Status chip — small, top-aligned -->
+            <TextView
+                android:id="@+id/chipStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_chip"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:textStyle="bold"
+                tools:backgroundTint="@color/status_reading_bg"
+                tools:text="읽는중"
+                tools:textColor="@color/status_reading_fg" />
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/textTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="?attr/colorOnSurface"
-                    tools:text="잘 쓰고 싶다 잘 쓰고 싶다" />
-
-                <TextView
-                    android:id="@+id/chipStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_status_chip"
-                    android:gravity="center"
-                    android:minWidth="44dp"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="3dp"
-                    android:textAppearance="?attr/textAppearanceLabelSmall"
-                    android:textStyle="bold"
-                    tools:backgroundTint="@color/status_reading_bg"
-                    tools:text="읽는중"
-                    tools:textColor="@color/status_reading_fg" />
-            </LinearLayout>
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="기록의 쓸모" />
 
             <!-- Author -->
             <TextView
@@ -83,7 +75,13 @@
                 android:maxLines="1"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                tools:text="강원국" />
+                tools:text="이승희" />
+
+            <!-- Spacer pushes following content to bottom of the cover height -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
 
             <!-- Rating (hidden when rating == 0) -->
             <RatingBar
@@ -91,7 +89,6 @@
                 style="?attr/ratingBarStyleSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
                 android:isIndicator="true"
                 android:numStars="5"
                 android:stepSize="0.5"
@@ -102,7 +99,7 @@
                 android:id="@+id/progressRow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -111,8 +108,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    app:indicatorColor="?attr/colorTertiary"
-                    app:trackColor="?attr/colorSurfaceVariant"
+                    app:indicatorColor="?attr/colorPrimary"
+                    app:trackColor="?attr/colorOutlineVariant"
                     app:trackCornerRadius="4dp"
                     app:trackThickness="4dp"
                     tools:progress="40" />
@@ -122,8 +119,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:minWidth="36dp"
                     android:gravity="end"
+                    android:minWidth="36dp"
                     android:textAppearance="?attr/textAppearanceLabelSmall"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="40%" />

@@ -42,6 +42,10 @@ class BookDetailActivity : AppCompatActivity() {
 
         binding.btnSave.setOnClickListener { saveEdits() }
 
+        binding.sliderProgress.addOnChangeListener { _, value, _ ->
+            updateProgressLabel(value.toInt(), current?.pageCount)
+        }
+
         val id = intent.getLongExtra(EXTRA_BOOK_ID, -1L)
         if (id <= 0) {
             Snackbar.make(binding.detailRoot, "잘못된 책 ID 입니다", Snackbar.LENGTH_SHORT).show()
@@ -87,9 +91,7 @@ class BookDetailActivity : AppCompatActivity() {
         }
         binding.toggleStatus.check(checkedId)
 
-        binding.editCurrentPage.setText(book.currentPage.toString())
-        binding.textTotalPages.text = if ((book.pageCount ?: 0) > 0)
-            getString(R.string.total_pages_format, book.pageCount) else ""
+        bindProgress(book)
         binding.editMemo.setText(book.memo)
 
         Glide.with(this)
@@ -99,6 +101,32 @@ class BookDetailActivity : AppCompatActivity() {
             .into(binding.imageCover)
     }
 
+    private fun bindProgress(book: Book) {
+        val total = (book.pageCount ?: 0).coerceAtLeast(0)
+        val slider = binding.sliderProgress
+        if (total > 0) {
+            slider.isEnabled = true
+            slider.valueFrom = 0f
+            slider.valueTo = total.toFloat()
+            slider.value = book.currentPage.toFloat().coerceIn(0f, total.toFloat())
+        } else {
+            slider.isEnabled = false
+            slider.valueFrom = 0f
+            slider.valueTo = 1f
+            slider.value = 0f
+        }
+        updateProgressLabel(slider.value.toInt(), book.pageCount)
+    }
+
+    private fun updateProgressLabel(current: Int, total: Int?) {
+        binding.textProgressLabel.text = if (total != null && total > 0) {
+            val pct = (current * 100 / total).coerceIn(0, 100)
+            getString(R.string.detail_progress_label, current, total, pct)
+        } else {
+            getString(R.string.detail_progress_unknown)
+        }
+    }
+
     private fun saveEdits() {
         val book = current ?: return
         val newStatus = when (binding.toggleStatus.checkedButtonId) {
@@ -106,17 +134,18 @@ class BookDetailActivity : AppCompatActivity() {
             R.id.btnStatusWishlist -> Book.STATUS_WISHLIST
             else -> Book.STATUS_READING
         }
-        val current = binding.editCurrentPage.text?.toString()?.toIntOrNull() ?: 0
+        val currentPage = binding.sliderProgress.value.toInt()
         val now = System.currentTimeMillis()
         val updated = book.copy(
             status = newStatus,
             rating = binding.ratingBar.rating,
-            currentPage = current,
+            currentPage = currentPage,
             memo = binding.editMemo.text?.toString().orEmpty(),
             startedAt = if (newStatus == Book.STATUS_READING && book.startedAt == null) now else book.startedAt,
             finishedAt = if (newStatus == Book.STATUS_FINISHED) (book.finishedAt ?: now) else book.finishedAt
         )
         vm.save(updated)
+        current = updated
         Snackbar.make(binding.detailRoot, R.string.saved, Snackbar.LENGTH_SHORT).show()
     }
 

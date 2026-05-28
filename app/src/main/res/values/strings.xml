@@ -51,6 +51,9 @@
     <string name="label_status">상태</string>
     <string name="label_progress">진행률</string>
     <string name="label_memo">메모</string>
+    <string name="memo_hint">이 책에 대한 생각을 자유롭게 남겨보세요</string>
+    <string name="detail_progress_label">%1$d / %2$dp · %3$d%%</string>
+    <string name="detail_progress_unknown">페이지 정보가 없는 책입니다</string>
     <string name="share_subject">📚 책 정보 공유</string>
     <string name="share_chooser">책 정보 공유</string>
     <string name="saved">저장되었습니다</string>

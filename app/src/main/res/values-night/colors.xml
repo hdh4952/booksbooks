@@ -1,61 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ====================================================
-         BooksBooks — Material 3 Tokens (Dark)
-         Same warm brown seed, dark scheme
+         BooksBooks — Warm Minimal palette (Dark)
          ==================================================== -->
 
     <!-- Primary -->
-    <color name="md_primary">#FFB778</color>
-    <color name="md_on_primary">#482900</color>
-    <color name="md_primary_container">#683C00</color>
-    <color name="md_on_primary_container">#FFDCB9</color>
+    <color name="md_primary">#E4A77A</color>
+    <color name="md_on_primary">#4B2E14</color>
+    <color name="md_primary_container">#7A4F2A</color>
+    <color name="md_on_primary_container">#F4E1CC</color>
 
     <!-- Secondary -->
-    <color name="md_secondary">#E2C1A2</color>
-    <color name="md_on_secondary">#412C17</color>
-    <color name="md_secondary_container">#59412B</color>
-    <color name="md_on_secondary_container">#FFDCB9</color>
+    <color name="md_secondary">#CDB39E</color>
+    <color name="md_on_secondary">#3B2A1C</color>
+    <color name="md_secondary_container">#594334</color>
+    <color name="md_on_secondary_container">#EBD8C7</color>
 
     <!-- Tertiary -->
-    <color name="md_tertiary">#C0CD9F</color>
-    <color name="md_on_tertiary">#2A3415</color>
-    <color name="md_tertiary_container">#404B29</color>
-    <color name="md_on_tertiary_container">#DCE9B9</color>
+    <color name="md_tertiary">#B6C691</color>
+    <color name="md_on_tertiary">#28301A</color>
+    <color name="md_tertiary_container">#414B27</color>
+    <color name="md_on_tertiary_container">#D8E4C0</color>
 
     <!-- Background / Surface -->
-    <color name="md_background">#1A140D</color>
-    <color name="md_on_background">#EFE0D2</color>
-    <color name="md_surface">#1A140D</color>
-    <color name="md_on_surface">#EFE0D2</color>
-    <color name="md_surface_variant">#514438</color>
-    <color name="md_on_surface_variant">#D6C3B3</color>
-    <color name="md_surface_container">#27201A</color>
-    <color name="md_surface_container_high">#322B23</color>
+    <color name="md_background">#1C1714</color>
+    <color name="md_on_background">#EDE6DD</color>
+    <color name="md_surface">#231D19</color>
+    <color name="md_on_surface">#EDE6DD</color>
+    <color name="md_surface_variant">#3A3128</color>
+    <color name="md_on_surface_variant">#B8AEA4</color>
+    <color name="md_surface_container">#2A231F</color>
+    <color name="md_surface_container_high">#332B26</color>
 
-    <!-- Outline / Error -->
-    <color name="md_outline">#9E8D7F</color>
-    <color name="md_outline_variant">#514438</color>
-    <color name="md_error">#FFB4AB</color>
-    <color name="md_on_error">#690005</color>
-    <color name="md_error_container">#93000A</color>
-    <color name="md_on_error_container">#FFDAD6</color>
+    <!-- Outline -->
+    <color name="md_outline">#7E7066</color>
+    <color name="md_outline_variant">#3F3833</color>
+
+    <!-- Error -->
+    <color name="md_error">#F2B8B5</color>
+    <color name="md_on_error">#601410</color>
+    <color name="md_error_container">#8C1D18</color>
+    <color name="md_on_error_container">#F9DEDC</color>
 
     <!-- Inverse / Scrim -->
-    <color name="md_inverse_surface">#EFE0D2</color>
-    <color name="md_inverse_on_surface">#372F28</color>
-    <color name="md_inverse_primary">#7C4D1E</color>
+    <color name="md_inverse_surface">#EDE6DD</color>
+    <color name="md_inverse_on_surface">#3A332D</color>
+    <color name="md_inverse_primary">#C68B59</color>
     <color name="md_scrim">#000000</color>
 
-    <!-- ===== Legacy aliases for dark ===== -->
-    <color name="muted">#D6C3B3</color>
-    <color name="placeholder_bg">#514438</color>
+    <!-- ===== Legacy aliases (dark) ===== -->
+    <color name="muted">#B8AEA4</color>
+    <color name="placeholder_bg">#3A3128</color>
 
     <!-- ===== Status chip tints (dark) ===== -->
-    <color name="status_reading_bg">#683C00</color>
-    <color name="status_reading_fg">#FFDCB9</color>
-    <color name="status_finished_bg">#404B29</color>
-    <color name="status_finished_fg">#DCE9B9</color>
-    <color name="status_wishlist_bg">#514438</color>
-    <color name="status_wishlist_fg">#D6C3B3</color>
+    <color name="status_reading_bg">#7A4F2A</color>
+    <color name="status_reading_fg">#F4E1CC</color>
+    <color name="status_finished_bg">#414B27</color>
+    <color name="status_finished_fg">#D8E4C0</color>
+    <color name="status_wishlist_bg">#3A3128</color>
+    <color name="status_wishlist_fg">#B8AEA4</color>
 </resources>
