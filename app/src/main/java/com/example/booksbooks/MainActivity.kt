@@ -9,9 +9,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.example.booksbooks.databinding.ActivityMainBinding
 import com.example.booksbooks.ui.drawer.QuoteBottomSheet
 import com.example.booksbooks.ui.drawer.WeatherBottomSheet
@@ -19,7 +16,6 @@ import com.example.booksbooks.ui.main.BookPagerAdapter
 import com.example.booksbooks.ui.main.MainViewModel
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
-import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -78,7 +74,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         vm.refreshStats()
-        observeStats()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -90,14 +85,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
-    }
-
-    private fun observeStats() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.stats.collect { /* could update header summary */ }
-            }
-        }
     }
 
     private fun showStats() {

@@ -1,22 +1,15 @@
 package com.example.booksbooks
 
-import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.Preview
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -24,11 +17,10 @@ import com.bumptech.glide.Glide
 import com.example.booksbooks.data.local.Book
 import com.example.booksbooks.databinding.ActivityAddBookBinding
 import com.example.booksbooks.ui.add.AddBookViewModel
-import com.example.booksbooks.ui.add.BarcodeAnalyzer
+import com.example.booksbooks.ui.add.BarcodeImageScanner
 import com.example.booksbooks.ui.add.SearchUiState
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
-import java.util.concurrent.Executors
 
 class AddBookActivity : AppCompatActivity() {
 
@@ -39,20 +31,10 @@ class AddBookActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddBookBinding
     private val vm: AddBookViewModel by viewModels()
 
-    private val cameraExecutor = Executors.newSingleThreadExecutor()
-    private var analyzer: BarcodeAnalyzer? = null
-    private val mainHandler = Handler(Looper.getMainLooper())
-    private val scanTimeoutRunnable = Runnable {
-        if (vm.state.value == SearchUiState.Idle) {
-            Snackbar.make(binding.addRoot, R.string.scan_timeout_hint, Snackbar.LENGTH_LONG).show()
-        }
-    }
-
-    private val cameraPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) startCamera()
-        else fallbackToManual(getString(R.string.camera_permission_needed))
+    private val pickImageLauncher = registerForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        if (uri != null) onImagePicked(uri)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +44,8 @@ class AddBookActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.toolbar)
         binding.toolbar.setNavigationOnClickListener { finish() }
+
+        binding.cardPickImage.setOnClickListener { launchImagePicker() }
 
         binding.btnManualSearch.setOnClickListener {
             val q = binding.editManualSearch.text?.toString().orEmpty().trim()
@@ -100,7 +84,6 @@ class AddBookActivity : AppCompatActivity() {
         }
 
         observeState()
-        requestCameraOrFallback()
     }
 
     private fun observeState() {
@@ -134,7 +117,6 @@ class AddBookActivity : AppCompatActivity() {
                     .placeholder(R.drawable.ic_book_placeholder)
                     .error(R.drawable.ic_book_placeholder)
                     .into(binding.imageResultCover)
-                analyzer?.stop()
             }
             is SearchUiState.Error -> {
                 binding.progressLoading.visibility = View.GONE
@@ -144,57 +126,40 @@ class AddBookActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestCameraOrFallback() {
-        val granted = ContextCompat.checkSelfPermission(
-            this, Manifest.permission.CAMERA
-        ) == PackageManager.PERMISSION_GRANTED
-        if (granted) startCamera()
-        else cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+    private fun launchImagePicker() {
+        pickImageLauncher.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
     }
 
-    private fun startCamera() {
-        val providerFuture = ProcessCameraProvider.getInstance(this)
-        providerFuture.addListener({
-            try {
-                val provider = providerFuture.get()
-                val preview = Preview.Builder().build().also {
-                    it.setSurfaceProvider(binding.cameraPreview.surfaceProvider)
+    private fun onImagePicked(uri: Uri) {
+        binding.imagePicked.visibility = View.VISIBLE
+        binding.pickPlaceholder.visibility = View.GONE
+        Glide.with(this).load(uri).into(binding.imagePicked)
+
+        BarcodeImageScanner.scan(
+            context = this,
+            uri = uri,
+            onResult = { isbn ->
+                if (!isbn.isNullOrBlank()) {
+                    binding.cardPickImage.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                    binding.editManualSearch.setText(isbn)
+                    vm.searchByIsbn(isbn)
+                } else {
+                    Snackbar.make(
+                        binding.addRoot,
+                        R.string.barcode_not_found,
+                        Snackbar.LENGTH_LONG
+                    ).show()
                 }
-                analyzer = BarcodeAnalyzer { isbn -> onIsbnDetected(isbn) }
-                val imageAnalysis = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-                    .also { it.setAnalyzer(cameraExecutor, analyzer!!) }
-                provider.unbindAll()
-                provider.bindToLifecycle(
-                    this, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageAnalysis
-                )
-                mainHandler.removeCallbacks(scanTimeoutRunnable)
-                mainHandler.postDelayed(scanTimeoutRunnable, 12_000L)
-            } catch (t: Throwable) {
-                fallbackToManual("카메라를 사용할 수 없습니다. 수동 검색을 이용해 주세요")
+            },
+            onError = {
+                Snackbar.make(
+                    binding.addRoot,
+                    R.string.barcode_scan_failed,
+                    Snackbar.LENGTH_LONG
+                ).show()
             }
-        }, ContextCompat.getMainExecutor(this))
-    }
-
-    private fun onIsbnDetected(isbn: String) {
-        runOnUiThread {
-            mainHandler.removeCallbacks(scanTimeoutRunnable)
-            binding.cameraContainer.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-            binding.editManualSearch.setText(isbn)
-            vm.searchByIsbn(isbn)
-        }
-    }
-
-    private fun fallbackToManual(message: String) {
-        binding.cameraContainer.visibility = View.GONE
-        Snackbar.make(binding.addRoot, message, Snackbar.LENGTH_LONG).show()
-    }
-
-    override fun onDestroy() {
-        analyzer?.stop()
-        mainHandler.removeCallbacks(scanTimeoutRunnable)
-        cameraExecutor.shutdown()
-        super.onDestroy()
+        )
     }
 }

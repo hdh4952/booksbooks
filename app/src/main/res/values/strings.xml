@@ -34,20 +34,21 @@
 
     <!-- add book -->
     <string name="add_title">책 추가</string>
-    <string name="add_section_scan">바코드 스캔</string>
+    <string name="add_section_scan">이미지로 바코드 인식</string>
     <string name="add_section_manual">직접 검색</string>
-    <string name="scan_hint">바코드를 비춰주세요 (ISBN)</string>
+    <string name="pick_image_hint">탭하여 바코드 이미지 선택</string>
+    <string name="pick_image_subhint">갤러리에서 ISBN 바코드 사진을 골라주세요</string>
     <string name="manual_search">수동으로 제목 검색</string>
     <string name="manual_search_hint">검색어 (제목, 저자, ISBN)</string>
     <string name="add_to_shelf">내 책장에 추가</string>
     <string name="status_reading_label">읽는중</string>
     <string name="status_finished_label">완독</string>
     <string name="status_wishlist_label">위시리스트</string>
-    <string name="camera_permission_needed">카메라 권한이 거부되었습니다. 수동 검색을 이용해 주세요</string>
     <string name="book_not_found">해당 ISBN의 책을 찾을 수 없습니다</string>
     <string name="searching">검색 중…</string>
     <string name="added_to_shelf">책장에 추가되었습니다</string>
-    <string name="scan_timeout_hint">인식이 잘 안되네요. 수동 검색을 이용해 보세요</string>
+    <string name="barcode_not_found">이미지에서 바코드를 찾을 수 없어요. 다른 사진을 시도하거나 직접 검색해 보세요</string>
+    <string name="barcode_scan_failed">이미지 분석에 실패했습니다. 다시 시도해 주세요</string>
 
     <!-- detail -->
     <string name="detail_title">상세</string>
